@@ -6,8 +6,16 @@
 
 * System generuje kod XML na podstawie typów języka Java przy użyciu mechanizmu refleksji 
 * System wykorzystuje mechanizm adnotacji do odczytywania metadanych z konkretnych elementów hierarchii klas obiektowych
-  
-  * Przeprowadza konwersje uwzględniając pola klas prymitywnych, 
+* System odczytuje dane z atrybutów będącymi reprezentacją:
+  * Klas prymitywnych, 
+  * Klas obiektowych (zarówno tych zdefiniowanych np. LocalDateTime, jak również utworzonych przez użytkownika)
+  * Kolekcji poprzednio opisanych atrybutów
+* System obsługuje mechanizm dziedziczenia klas,
+* System został zaimplementowany w języku Java z wykorzystaniem frameworków: 
+  * Lombok - jest biblioteką Javy, która w znaczącym stopniu ułatwia definiowanie klas, szczególnie klas modelu
+  * Log4J - biblioteka języka programowania Java służąca do tworzenia logów podczas działania aplikacji
+  * Apache Commons - biblioteki języka programowania Java służące do określonego celu, np. posiada narzędzia walidacji obiektów typu String.
+
 
 <h3>Omówienie wybranych zagadnień dotyczących projektu:</h3>
 
