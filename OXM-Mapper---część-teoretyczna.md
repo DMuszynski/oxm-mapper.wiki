@@ -21,12 +21,10 @@
 
 <b>Refleksja</b> - definiuje proces, dzięki któremu program komputerowy może być modyfikowany w trakcie działania w sposób zależny od własnego kodu oraz od zachowania w trakcie wykonania.
 
-Adnotacje w języku programowania Java są składniową formą metadanych, które mogą zostać dodane do kodu źródłowego. 
+<b>Adnotacje</b> - w języku programowania Java są składniową formą metadanych, które mogą zostać dodane do kodu źródłowego. 
 Klasy, metody, zmienne, parametry czy też moduły mogą zostać oznaczone adnotacjami. Tak jak tagi w dokumentacji Javy, adnotacje mogą być odczytywane z plików źródłowych, jednak w przeciwieństwie do nich, adnotacje mogą być wbudowane oraz odczytywane z plików o rozszerzeniu .class generowanych przez kompilator. Pozwala to na pozostawienie ich w kodzie przez maszynę wirtualną javy w trakcie wykonywania się programu, a następnie odczytanie ich za pomocą refleksji. Możliwe jest tworzenie meta-adnotacji z tych już istniejących w Javie
 
-<br><br>
-refleksje, adnotacje
-
+<b>Serializacja</b> - w programowaniu proces przekształcania obiektów, tj. instancji określonych klas, do postaci szeregowej, czyli w strumień bajtów, z zachowaniem aktualnego stanu obiektu. Serializowany obiekt może zostać utrwalony w pliku dyskowym, przesłany do innego procesu lub innego komputera poprzez sieć.
 
 
 (OXM)
