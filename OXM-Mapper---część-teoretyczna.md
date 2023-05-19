@@ -26,6 +26,7 @@ Klasy, metody, zmienne, parametry czy też moduły mogą zostać oznaczone adnot
 
 <b>Serializacja</b> - w programowaniu proces przekształcania obiektów, tj. instancji określonych klas, do postaci szeregowej, czyli w strumień bajtów, z zachowaniem aktualnego stanu obiektu. Serializowany obiekt może zostać utrwalony w pliku dyskowym, przesłany do innego procesu lub innego komputera poprzez sieć.
 
+<b>XML (eXtensible Mark-up Language)</b> - jest uniwersalnym metajęzykiem, umożliwiającym zapisywanie danych wraz z ich strukturą. Funkcjonalność ta realizowana jest przez użycie znaczników (tagów) oraz ich atrybutów, w których zapisywane są konkretne wartości. Pod tym względem sposób zapisu strutury dokumentu XML-owego zbliżony jest do stosowanego w języku HTML systemu znaczników.
 
 (OXM)
 W części teoretycznej powinno znaleźć się omówienie odwzorowania pomiędzy wybranym językiem obiektowym oraz XML, a w części praktycznej jego implementacja.
