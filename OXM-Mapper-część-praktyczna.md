@@ -25,6 +25,7 @@ Struktura narzędzia oxm-mapper składa się z następujących elementów: <br>
 * <b>@RootNode</b> - Adnotacja przechwytująca nazwę klasy, wykorzystywanej w ramach referencji do pola oznaczonego adnotacją @Node. Jest jej rodzicem i definiuje zagnieżdżenie obiektu jednej klasy w innej.
 * <b>@RootMapRef</b> - Adnotacja przechwytująca metadane odnośnie map obiektów.
 
-
+<h2>Przykład implementacji hierarchii klas wykorzystujących powyższe adnotacje</h2>
+Dla przykładu stworzono hierarchie klas reprezentujących małą firmę kurierską.
 
 <h2>Opis wybranych elementów systemu oxm-mapper</h2>
