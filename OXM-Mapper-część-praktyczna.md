@@ -29,6 +29,8 @@ Struktura narzędzia oxm-mapper składa się z następujących elementów: <br>
 
 Dla przykładu stworzono hierarchie klas reprezentujących małą firmę kurierską. 
 
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/Address.PNG]]
+
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/person.PNG]]
 
 <h2>Opis wybranych elementów systemu oxm-mapper</h2>
