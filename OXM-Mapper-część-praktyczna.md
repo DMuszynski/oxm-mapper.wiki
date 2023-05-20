@@ -10,7 +10,7 @@ Struktura narzędzia oxm-mapper składa się z następujących elementów: <br>
 * <b>excepitons</b> - jest to pakiet przechowujący implementacje wyjątku InvalidXMLContextException, który zostaje wywołany po wykryciu błędnego użycia adnotacji względem serializowanego obiektu.
 * <b>samples</b> - jest to pakiet zawierający hierarchie klas małej firmy kurierskiej, oznaczonej adnotacjami sterylizatora oraz wykorzystywanej do przetestowania działania narzędzia.
 * <b>serializer</b> - jest to klasa zawierająca interfejs oraz implementacje serializatora. Serializator w tym wypadku odczytuje zawartość wygenerowanego względem hierarchii klas kontekstu i przeprowadza względem każdego zagnieżdżonego w nim obiektu serializacje do formatu znaczników XML.
-* <b>tools</b> - jest to pakiet zawierający implementację klas pomocniczych. W tym wypadku obsługujących mechanizm loggowania zdarzeń biblioteki Log4j.
+* <b>tools</b> - jest to pakiet zawierający interfejsy i implementację względem adnotacji wykorzystywanych do wydobywania informacji o serializowanych obiektach. 
 
 <h3>Pozostałe ważne pliki i foldery</h3>
 
