@@ -21,16 +21,22 @@ Struktura narzędzia oxm-mapper składa się z następujących elementów: <br>
 
 * <b>@Node</b> - Adnotacja przechwytująca nazwę pola w klasie. Węzły reprezentują pola opakowane
 * <b>@NodeAdapter</b> - Adnotacja przechwytująca typ klasy pola, który reprezentuje obiekty wbudowane Javy. Wykorzystywana jest do wykrywania i konwertowania na String obiektów typu np. LocalDate
-* <b>@Property</b> - Adnotacja przechwytująca nazwę pola w klasie. Reprezentuje typy proste
+* <b>@Property</b> - Adnotacja przechwytująca nazwę pola w klasie. Reprezentuje typy proste oraz typ String.
 * <b>@RootNode</b> - Adnotacja przechwytująca nazwę klasy, wykorzystywanej w ramach referencji do pola oznaczonego adnotacją @Node. Jest jej rodzicem i definiuje zagnieżdżenie obiektu jednej klasy w innej.
 * <b>@RootMapRef</b> - Adnotacja przechwytująca metadane odnośnie map obiektów.
 
 <h2>Przykład implementacji hierarchii klas wykorzystujących powyższe adnotacje</h2>
 
 Dla przykładu stworzono hierarchie klas reprezentujących małą firmę kurierską. <br>
-* Klasa reprezentująca adres (Address) wykorzystywana jest względem Osób (Person - klientów systemu). Wykorzystuje ona zarówno adnotacje @Property do opisu typów prostych oraz @RootNode w celu odczytania ewentualnych zagnieżdżeń, które w tym wypadku odnosi się do kolejnej k 
+* Klasa reprezentująca adres (Address) wykorzystywana jest zarówno do opisu lokalizacji dostawy oraz do opisu zamieszkania Osób (np. Courier czyli osoba kuriera).
+
+  * Wykorzystuje ona zarówno adnotacje <b>@Property</b> do opisu typów prostych oraz wartości typu String oraz <b>@RootNode</b> w celu odczytania kolejnych zagnieżdżeń (w przypadku wykorzystania obiektu klasy jako pola bądź kolekcji).
 
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/Address.PNG]]
+
+* Klasa reprezentująca Osobę (Person) wykorzystywaną względem rozszerzania klasy Courier.
+
+  * Wykorzystuje ona zarówno adnotacje <b>@Property(typy proste, String)</b>, <b>@RootNode(Obsługa dziedziczenia, zagnieżdżeń)</b>, <b>@Node</b>.
 
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/person.PNG]]
 
