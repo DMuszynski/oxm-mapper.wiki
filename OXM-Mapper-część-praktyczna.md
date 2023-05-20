@@ -17,5 +17,12 @@ Struktura narzędzia oxm-mapper składa się z następujących elementów: <br>
 * <b>Folder resource/xml</b> -w nim przechowywane są pliki XML dotyczące skonwertowanych z języka Java obiektów na język znaczników XML.
 * <b>pom.xml</b> - plik pozwalający na budowanie projektu. Zawiera informacje konfiguracyjne projektu oraz wszystkie odnośniki do zaciągnietych bibliotek wykorzystywanych w projekcie. 
 
+<h2>Opis adnotacji wykorzystywanych w projekcie</h2>
 
-<h2>Opis wybranych elementów systemu</h2>
+* <b>@Node</b> Adnotacja przechwytująca nazwę pola w klasie. Węzły reprezentują pola opakowane
+* <b>@NodeAdapter</b> Adnotacja przechwytująca typ klasy pola, który reprezentuje obiekty wbudowane Javy. Wykorzystywana jest do wykrywania i konwertowania na String obiektów typu np. LocalDate
+* <b>@Property</b> Adnotacja przechwytująca nazwę pola w klasie. Reprezentuje typy proste
+* <b>@RootNode</b> Adnotacja przechwytująca nazwę klasy, wykorzystywanej w ramach referencji do pola oznaczonego adnotacją @Node. Jest jej rodzicem i definiuje zagnieżdzenie obiektu jednej klasy w innej.
+
+
+<h2>Opis wybranych elementów systemu oxm-mapper</h2>
