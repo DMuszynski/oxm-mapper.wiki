@@ -6,8 +6,8 @@ Struktura narzędzia oxm-mapper składa się z następujących elementów: <br>
 
 <h3>Opis pakietów:</h3>
 
-* <b>context</b> - 
-* <b>excepitons</b> - 
+* <b>context</b> - jest to pakiet przechowujący interfejs oraz klasy kontekstu aplikacji. Kontekst w tym wypadku pozwala na odczytanie informacji, o każdym obiekcie java poddawanym serializacji z wykorzystaniem dodatkowo mechanizmu odczytywania wartości z przypisanych do klas i interfejsów adnotacji. Przykładami implementacji kontekstu są klasy: ElementData, ElementContext.
+* <b>excepitons</b> - jest to pakiet przechowujący implementacje wyjątku InvalidXMLContextException, który zostaje wywołany po wykryciu błędnego użycia adnotacji względem serializowanego obiektu.
 * <b>samples</b> -
 * <b>serializer</b> -
 * <b>tools</b> -
