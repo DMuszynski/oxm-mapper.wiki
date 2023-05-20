@@ -40,4 +40,12 @@ Dla przykładu stworzono hierarchie klas reprezentujących małą firmę kuriers
 
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/person.PNG]]
 
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/DateAdapter.PNG]]
+
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/Vehicle.PNG]]
+
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/Shipping.PNG]]
+
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/Delivery.PNG]]
+
 <h2>Opis wybranych elementów systemu oxm-mapper</h2>
