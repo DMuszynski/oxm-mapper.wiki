@@ -27,7 +27,8 @@ Struktura narzędzia oxm-mapper składa się z następujących elementów: <br>
 
 <h2>Przykład implementacji hierarchii klas wykorzystujących powyższe adnotacje</h2>
 
-Dla przykładu stworzono hierarchie klas reprezentujących małą firmę kurierską. 
+Dla przykładu stworzono hierarchie klas reprezentujących małą firmę kurierską. <br>
+* Klasa reprezentująca adres (Address) wykorzystywana jest względem Osób (Person - klientów systemu). Wykorzystuje ona zarówno adnotacje @Property do opisu typów prostych oraz @RootNode w celu odczytania ewentualnych zagnieżdżeń, które w tym wypadku odnosi się do kolejnej k 
 
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/Address.PNG]]
 
