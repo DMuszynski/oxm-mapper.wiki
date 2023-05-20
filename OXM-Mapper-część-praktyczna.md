@@ -36,7 +36,7 @@ Dla przykładu stworzono hierarchie klas reprezentujących małą firmę kuriers
 
 * Klasa reprezentująca Osobę (Person) wykorzystywaną względem rozszerzania klasy Courier.
 
-  * Wykorzystuje ona zarówno adnotacje <b>@Property(typy proste, String)</b>, <b>@RootNode(Obsługa dziedziczenia, zagnieżdżeń)</b>, <b>@Node</b>.
+  * Wykorzystuje ona zarówno adnotacje <b>@Property</b>(typy proste, String), <b>@RootNode</b>(Obsługa dziedziczenia, zagnieżdżeń), <b>@Node</b> (jako oznaczenie obiektów zagnieżdżonych).
 
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/person.PNG]]
 
