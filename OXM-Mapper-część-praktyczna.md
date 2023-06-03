@@ -82,6 +82,7 @@ Sam typ ElementData jest abstrakcyjną klasą, która wyodrębnia oraz przechowu
  
 Typ AttributeData jest odpowiedzialny za przechowywanie danych związanych z polami, które odpowiadają atrybutom dokumentu XML, natomiast typ NodeData, odpowiedzialny jest za przechowywanie danych pól, które zostaną zmapowane na tagi.
 
+Po zainicjalizowaniu obiektu kontekstu w konstruktorze klasy XmlSerializer, obiekt typu XmlConverter, jest gotowy do użycia. Główną funkcjonalnością biblioteki jest serializacja obiektów klas do dokumentów formatu XML. W tym celu należy wywołać metodę serializer, która zwróci przygotowany wcześniej obiekt serializera. Implementuje on interfejs Serializer, który podobnie jak interfejs Context został zaprojektowany z myślą o późniejszym rozszerzeniu jego funkcjonalności w przyszłości. Interfejs serializer, deklaruje jedną metodę serialize, dostępną w dwóch wariantach przeciążenia. W pierwszym z nich po wykonaniu serializacji obiektu zwraca on dokument XML w obiekcie typu String, natomiast drugi wariant dodatkowo zapisuje wynik serializacji do pliku, ale nie zwraca przy tym wyniku samego mapowania.
 
 <h2>Przykład implementacji hierarchii klas wykorzystujących powyższe adnotacje</h2>
 
