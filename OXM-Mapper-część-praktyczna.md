@@ -8,14 +8,25 @@ JAXB, czyli Java Architecture for XML Binding, jest specyfikacją wchodzącą w 
  
 JAXB definiuje zestaw adnotacji, które pozwalają na konfigurację mapowania obiektów Javy. Dzięki takiemu podejściu jest to specyfikacja nieinwazyjna i mogąca być zastosowana do już istniejących, zwykłych klas POJO bez ingerencji w ich kod. Dwie najważniejsze adnotacje to:
 
-* @XmlRootElement - definiuje, że dana klasa może być mapowana na dokument XML, 
-* @XmlAccessorType - określa, czy dostęp do składowych klasy będzie odbywał się bezpośrednio, czy poprzez metody dostępowe.
+* <b>@XmlRootElement</b> - definiuje, że dana klasa może być mapowana na dokument XML, 
+* <b>@XmlAccessorType</b> - określa, czy dostęp do składowych klasy będzie odbywał się bezpośrednio, czy poprzez metody dostępowe.
 
 Oprócz tego można znaleźć zestaw adnotacji pozwalających określić szczegóły mapowania np. @XmlTransient wyłącza dane pole z mapowania dokumentu (analogicznie jak transient przy serializacji), @XmlAttribute mapuje na atrybut XML.
 
 <b>Przykład działania biblioteki JAXB:</b>
 
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/JABX1.PNG]] 
+
 Dzięki adnotacjom, JAXB będzie mógł zmapować obiekty typu Product na dokumenty w formacie XML. Warto zauważyć, że adnotacje dodane zostały na poziomie pól klasy, ale można je dodać również na poziomie getterów. Adnotacja @XmlTransient sprawi, że wartość id nie zostanie umieszczone w docelowym XMLu.
+
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/JABX2.PNG]]
+
+W celu dokonania mapowania, w pierwszym kroku potrzebne jest stworzenie kontekst JAXB, a następnie obiektu typu Marshaller. Można dokonać jego dodatkowej konfiguracji – poprzez ustawienie np. wartości własności Marshaller.JAXB_FORMATTED_OUTPUT na true, dzięki czemu zostanie uzyskany efekt "pretty format", czyli kod będzie czytelniejszy. Marshaller posiada wiele przeciążonych wersji metody marshal więc wynik może zostać zapisać zarówno w pliku jak i konsoli, czy dowolnym innym strumieniu.
+
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/JABX2.PNG]]
+
+Po uruchomieniu przedstawionego wyżej fragmentu kodu programu, utworzony zostanie plik product.xml z zawartością:
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/struktura.PNG]]
 
 <h2>Skrócony opis systemu: oxm-mapper</h2>
 
