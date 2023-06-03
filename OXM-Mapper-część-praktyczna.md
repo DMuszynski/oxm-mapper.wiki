@@ -150,12 +150,19 @@ Dla przykładu stworzono hierarchie klas reprezentujących małą firmę kuriers
 
 * Klasa reprezentująca Przesyłkę/Paczkę (Shipping) wykorzystywaną względem dostawy jako lista paczek, które zamówił klient
 
-  * Wykorzystuje ona zarówno adnotacje <b>@Property</b>(typy proste, String), <b>@RootNode</b>(Obsługa dziedziczenia, zagnieżdżeń), <b>@Node</b> (jako oznaczenie obiektów zagnieżdżonych).
+  * Wykorzystuje ona zarówno adnotacje <b>@Property</b>(typy proste, String), <b>@RootNode</b>(Obsługa dziedziczenia, zagnieżdżeń), <b>@Node</b>.
 
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/Shipping.PNG]]
 
+* Klasa reprezentująca Dostawę (Delivery) wykorzystywaną do opisu dostaw, które realizuje dostawca
+
+  * Wykorzystuje ona zarówno adnotacje <b>@Property</b>(typy proste, String), <b>@RootNode</b>(Obsługa dziedziczenia, zagnieżdżeń), <b>@Node</b> (jako oznaczenie obiektów zagnieżdżonych).
+
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/Delivery.PNG]]
 
+Po wywołaniu metody serialize, otrzymany został dokument zawierający strukturę obiektu w formacie XML. Wygenerowana struktura zawiera wszystkie własności obiektu wraz z odpowiednimi wartościami, które zostały oznaczone w definicji klasy mapowanej instancji. Wszystkie pola, które zostały oznaczone adnotacją @Node, zostały w poprawny sposób zserializowane na elementy dokumentu oraz zostały w nich uwzględnione wszystkie powiązane do nich atrybuty wraz z wartościami. Pola, w których zostały zadeklarowane adaptery typów, zostały uwzględniona i wartości zostały otrzymane zgodnie ze zdefiniowanym formatem. Również obiekty zagnieżdżonych referencji (klasa Shipping wewnątrz klasy Delivery) zostały uwzględnione podczas procesu mapowania i nie spowodowały niepożądanych efektów.
+
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/completeXML.PNG]]
 
 <h2>Podsumowanie</h2>
 
