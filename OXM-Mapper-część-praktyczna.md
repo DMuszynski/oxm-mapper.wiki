@@ -56,6 +56,29 @@ Struktura narzędzia oxm-mapper składa się z następujących elementów: <br>
 * <b>@RootNode</b> - Adnotacja przechwytująca nazwę klasy, wykorzystywanej w ramach referencji do pola oznaczonego adnotacją @Node. Jest jej rodzicem i definiuje zagnieżdżenie obiektu jednej klasy w innej.
 * <b>@RootMapRef</b> - Adnotacja przechwytująca metadane odnośnie map obiektów.
 
+<h2>Opis wybranych elementów systemu oxm-mapper</h2>
+
+ W oprogramowaniu zdefiniowana została klasa XmlConverter, która deklaruje parametr typu (Class) w konstruktorze, odpowiadającemu mapowanej klasie. Na podstawie przekazanego typu, zostanie utworzony wewnętrzny kontekst, którego obiekty będą następnie używane podczas procesu serializacji instancji przekazanej klasy do dokumentów formatu XML. 
+
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/XmlConverter.png]]
+
+Po przekazaniu typu, będącym celem procesu serializacji, następuje utworzenie instancji klasy XmlSerializer, która dostarcza funkcjonalność mapowania obiektów typu kontekstu. Klasa ta jest również przekazywana do konstruktora serializatora, w celu utworzenia wewnętrznego obiektu kontekstu typu Context<T>, którego głównym zadaniem jest wczytywanie oraz przechowywanie danych związanych z mapowaną klasą. Obiekt kontekstu tworzony jest poprzez wywołanie statycznej metody klasy ElementContext, która przyjmuje dwa parametry: typ mapowanej klasy oraz kontekst nadrzędny (w przypadku zagnieżdżonych typów). Klasa ElementContext implementuje generyczny interfejs Context<T>, dla typu ElementData, który odpowiada za model podstawowej jednostki przechowującą dane serializowanych własności klas, oznaczonych predefiniowanymi adnotacjami. 
+
+Interfejs Context<T> został zaprojektowany z myślą o przyszłych rozszerzeniach, jak np. dodanie obsługi mapowania obiektów do innych formatów, np. formatu JSON.
+
+W tym celu należy dodać nową implementację interfejsu, która pozwoli na taką serializację.
+
+Interfejs Context<T> zawiera metody służące do zarządzania obiektem danego kontekstu oraz  jego podkontekstami. Zaimplementowana została również metoda statyczna find, służąca do odnajdywania zagnieżdżonych kontekstów, w innym kontekście
+
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/ElementContext.png]] 
+
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/Context.png]] 
+
+<h2>Podsumowanie</h2>
+
+Celem projektu było stworzenie biblioteki, która umożliwi użytkownikowi serializację obiektów dowolnej klasy języka Java do dokumentu w formacie XML. Zrealizowany i opisany projekt spełnia wszystkie wyznaczone cele oraz założone wymagania, poprzez dostarczenie oprogramowania, które pozwala użytkownikowi na wykonywanie operacji mapowania instancji dowolnych klas na struktury dokumentów formatu XML. Dzięki zastosowanie predefiniowanych adnotacji na serializowanych klasach oraz ich polach, aplikacja umożliwia szeroko konfigurowalny proces serializacji ich obiektów. Dodatkowo oprogramowanie pozwala na definiowania oraz stosowanie własnych adapterów typów, dzięki którym niekompatybilne typy mogą zostać w prosty i kontrolowany sposób przetworzone podczas procesu serializacji. Problem związany z dziedziczeniem oraz występowaniem zagnieżdżonych referencji obiektów klas, również został rozwiązany przez użycie odpowiednich adnotacji i może zostać wykorzystany przez użytkownika podczas projektowania oraz konfiguracji procesu mapowania klas. 
+
+
 <h2>Przykład implementacji hierarchii klas wykorzystujących powyższe adnotacje</h2>
 
 Dla przykładu stworzono hierarchie klas reprezentujących małą firmę kurierską. <br>
@@ -79,9 +102,5 @@ Dla przykładu stworzono hierarchie klas reprezentujących małą firmę kuriers
 
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/Delivery.PNG]]
 
-<h2>Opis wybranych elementów systemu oxm-mapper</h2>
 
- W oprogramowaniu zdefiniowana została klasa XmlConverter, która deklaruje parametr typu (Class) w konstruktorze, odpowiadającemu mapowanej klasie. Na podstawie przekazanego typu, zostanie utworzony wewnętrzny kontekst, którego obiekty będą następnie używane podczas procesu serializacji instancji przekazanej klasy do dokumentów formatu XML. 
-
-[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/XmlConverter.png]]
 
