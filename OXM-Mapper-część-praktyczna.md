@@ -1,3 +1,22 @@
+<h2>Opis podobnych rozwiązań mapowania obiektów Java na dokumenty XML</h2>
+
+Przykładem istniejącego rozwiązania, które w podobny sposób realizuje mapowanie obiektów klas na struktury formatu XML jest biblioteka JAXB, która zostanie omówiona na przykładzie w kolejnej części dokumentu.
+
+<h3>Biblioteka JAVBX</h3> 
+JAXB, czyli Java Architecture for XML Binding, jest specyfikacją wchodzącą w skład Javy SE pozwalającą na manipulację dokumentami XML. Najczęściej wykorzystywana jest w połączeniu ze specyfikacjami definiowania webserwisów takimi jak JAX-WS i JAX-RS. JAXB przypomina nieco frameworki do mapowania obiektowo relacyjnego takie jak Hibernate, ponieważ przy pomocy zestawu predefiniowanych adnotacji jesteśmy w stanie kontrolować wynik mapowania zarówni do dokumentu XML, jak i odwrotnego do obiektu POJO. 
+ <br><br> W rzeczywistości można spotkać się z takimi aplikacjami, gdzie klasa definiująca encję JPA będzie jednocześnie oznaczona dodatkowymi adnotacjami JAXB. JAXB jest częścią platformy Java Standard Edition od wersji 6. Od wersji 2.x oparte jest ono o adnotacje Javy. Do działania JAXB wymagany jest "kontekst" (obiekt klasy JAXBContext) utworzony w oparciu o klasy z adnotacjami JAXB. Do działania nie jest natomiast potrzebny schemat.
+ 
+JAXB definiuje zestaw adnotacji, które pozwalają na konfigurację mapowania obiektów Javy. Dzięki takiemu podejściu jest to specyfikacja nieinwazyjna i mogąca być zastosowana do już istniejących, zwykłych klas POJO bez ingerencji w ich kod. Dwie najważniejsze adnotacje to:
+
+* @XmlRootElement - definiuje, że dana klasa może być mapowana na dokument XML, 
+* @XmlAccessorType - określa, czy dostęp do składowych klasy będzie odbywał się bezpośrednio, czy poprzez metody dostępowe.
+
+Oprócz tego można znaleźć zestaw adnotacji pozwalających określić szczegóły mapowania np. @XmlTransient wyłącza dane pole z mapowania dokumentu (analogicznie jak transient przy serializacji), @XmlAttribute mapuje na atrybut XML.
+
+<b>Przykład działania biblioteki JAXB:</b>
+
+Dzięki adnotacjom, JAXB będzie mógł zmapować obiekty typu Product na dokumenty w formacie XML. Warto zauważyć, że adnotacje dodane zostały na poziomie pól klasy, ale można je dodać również na poziomie getterów. Adnotacja @XmlTransient sprawi, że wartość id nie zostanie umieszczone w docelowym XMLu.
+
 <h2>Skrócony opis systemu: oxm-mapper</h2>
 
 Struktura narzędzia oxm-mapper składa się z następujących elementów: <br> 
