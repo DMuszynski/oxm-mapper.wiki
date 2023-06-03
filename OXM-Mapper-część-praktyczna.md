@@ -38,7 +38,7 @@ Struktura narzędzia oxm-mapper składa się z następujących elementów: <br>
 <h3>Opis pakietów:</h3>
 
 * <b>context</b> - jest to pakiet przechowujący interfejs oraz klasy kontekstu aplikacji. Kontekst w tym wypadku pozwala na odczytanie informacji, o każdym obiekcie java poddawanym serializacji z wykorzystaniem dodatkowo mechanizmu odczytywania wartości z przypisanych do klas i interfejsów adnotacji. Przykładami implementacji kontekstu są klasy: ElementData, ElementContext.
-* <b>excepitons</b> - jest to pakiet przechowujący implementacje wyjątku InvalidXMLContextException, który zostaje wywołany po wykryciu błędnego użycia adnotacji względem serializowanego obiektu.
+* <b>excepiton</b> - jest to pakiet przechowujący implementacje wyjątku InvalidXMLContextException, który zostaje wywołany po wykryciu błędnego użycia adnotacji względem serializowanego obiektu.
 * <b>samples</b> - jest to pakiet zawierający hierarchie klas małej firmy kurierskiej, oznaczonej adnotacjami sterylizatora oraz wykorzystywanej do przetestowania działania narzędzia.
 * <b>serializer</b> - jest to klasa zawierająca interfejs oraz implementacje serializatora. Serializator w tym wypadku odczytuje zawartość wygenerowanego względem hierarchii klas kontekstu i przeprowadza względem każdego zagnieżdżonego w nim obiektu serializacje do formatu znaczników XML.
 * <b>tools</b> - jest to pakiet zawierający interfejsy i implementację względem adnotacji wykorzystywanych do wydobywania informacji o serializowanych obiektach. 
@@ -80,3 +80,8 @@ Dla przykładu stworzono hierarchie klas reprezentujących małą firmę kuriers
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/Delivery.PNG]]
 
 <h2>Opis wybranych elementów systemu oxm-mapper</h2>
+
+ W oprogramowaniu zdefiniowana została klasa XmlConverter, która deklaruje parametr typu (Class) w konstruktorze, odpowiadającemu mapowanej klasie. Na podstawie przekazanego typu, zostanie utworzony wewnętrzny kontekst, którego obiekty będą następnie używane podczas procesu serializacji instancji przekazanej klasy do dokumentów formatu XML. 
+
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/XmlConverter.png]]
+
