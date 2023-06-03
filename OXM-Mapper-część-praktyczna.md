@@ -84,6 +84,33 @@ Typ AttributeData jest odpowiedzialny za przechowywanie danych związanych z pol
 
 Po zainicjalizowaniu obiektu kontekstu w konstruktorze klasy XmlSerializer, obiekt typu XmlConverter, jest gotowy do użycia. Główną funkcjonalnością biblioteki jest serializacja obiektów klas do dokumentów formatu XML. W tym celu należy wywołać metodę serializer, która zwróci przygotowany wcześniej obiekt serializera. Implementuje on interfejs Serializer, który podobnie jak interfejs Context został zaprojektowany z myślą o późniejszym rozszerzeniu jego funkcjonalności w przyszłości. Interfejs serializer, deklaruje jedną metodę serialize, dostępną w dwóch wariantach przeciążenia. W pierwszym z nich po wykonaniu serializacji obiektu zwraca on dokument XML w obiekcie typu String, natomiast drugi wariant dodatkowo zapisuje wynik serializacji do pliku, ale nie zwraca przy tym wyniku samego mapowania.
 
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/Serializer.png]] 
+
+Obie metody deklarują wyjątek InvalidXmlContextException, który może zostać wyrzucony podczas procesu serializacji, jeżeli użytkownik w niepoprawny sposób oznaczył mapowany typ lub jeden z jego wewnętrznych podtypów lub w przypadku pominięcia oznaczenia deklarowanego typu, który został oznaczony jako własność nadtypu.
+
+Pierwszym krokiem wykonywanym w procesie mapowania instancji klasy do dokumentu XML jest wywołanie metody generateXmlElement. W metodzie wykonywane są następujące czynności:
+1. Utworzenie głównego elementu typu XmlParentNode,
+2. Odczytanie wartości wszystkich wewnętrznie oznaczonych tagów,
+3. Odczytanie wartości wszystkich wewnętrznie oznaczonych atrybutów,
+4. Wygenerowanie struktury XML na podstawie zgromadzonych danychw.
+
+W pierwszym kroku tworzony jest główny element (root), który reprezentowany jest przez klasę XmlParentNode. Jest to podklasa typu XmlNode, która wykorzystywana jest do bezpośredniego generowania dokumentu XML z jej obiektów. W klasie przechowywane są następujące dane: nazwa taga, jego wartość, referencja do nadrzędnego taga (rodzica), powiązane atrybuty. Natomiast wspomniany wcześniej typ XmlParentNode, rozszerzający klasę XmlNode, zawiera dodatkowe informacje, takie jak: poziom głębi oraz referencje dzieci (tagów wewnętrznych). Poprzez takie podejście, w łatwy sposób można odróżnić tagi zagnieżdżonych struktur lub nawet tag odpowiadający całej strukturze (nie posiada on bowiem elementu nadrzędnego). 
+
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/XmlNode.png]] 
+
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/XmlParentNode.png]] 
+
+Podczas tworzenia głównego elementu (taga) struktury XML, tworzony jest obiekt klasy XmlParentNode. Na tym etapie, po raz pierwszy użyty zostaje uprzednio przygotowany obiekt kontekstu (typu Context<ElementData>). Poprzez wywołanie statycznej metody find klasy Context, odnajdywany jest odpowiedni kontekst klasy przekazywanego obiektu na danym poziomie głębi. W ten sposób możliwe jest rozróżnienie kontekstów tego samego typu, w przypadku kompozycji w więcej niż jednej klasie, które zawierają się w klasie kontekstu nadrzędnego. Po odnalezieniu szukanego kontekstu oraz zwróceniu referencji do jego obiektu, odnajdywany jest element typu NodeData, który odpowiada za główny element struktury, tj. klasy kontekstu. Następnie na jego podstawie tworzony jest obiekt typu XmlParentNode. Obiekt kontekstu nie posiada żadnej wartości (tagu), więc nie zostaje tutaj wykonywane żadne dodatkowe przetwarzanie, jak w przypadku innych elementów. 
+
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/createParentNode.png]]
+
+Po wykonaniu procesu utworzenia obiektu głównego, w metodzie collectChildrenNodes zostają następnie pobrane wszystkie zadeklarowane w nim obiekty, które zostały oznaczone przez użytkownika jako serializowane tagi dokumentu XML. Ponownie użyta zostaje tutaj metoda find klasy Context, dzięki której program otrzyma odpowiedni kontekst. Z otrzymanego obiektu kontekstu pobierane zostają obiekty będące typem NodeData (oprócz głównego elementu struktury oraz zagnieżdżonymi referencjami obiektów). Następnie dla każdego z nich zostaje pobrana wartość odpowiadającego im pola klasy (mechanizm refleksji) z uwzględnieniem zadeklarowanych przez użytkownika adapterów, których informacje dostępne są w obiektach typu ElementData (kontekst). Warunkiem poprawnego użycia zadeklarowanej klasy adaptera jest implementacja przez niego interfejsu XmlAdapter. Otrzymana wartość pola jest następnie przekazywana razem z resztą informacji (z obiektu NodeData) do konstruktora klasy XmlNode.
+
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/XmlAdapter.png]]
+
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/converter.png]]
+
+
 <h2>Przykład implementacji hierarchii klas wykorzystujących powyższe adnotacje</h2>
 
 Dla przykładu stworzono hierarchie klas reprezentujących małą firmę kurierską. <br>
