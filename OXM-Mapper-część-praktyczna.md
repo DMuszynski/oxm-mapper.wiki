@@ -15,20 +15,21 @@ Oprócz tego można znaleźć zestaw adnotacji pozwalających określić szczeg�
 
 <b>Przykład działania biblioteki JAXB:</b>
 
-[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/JABX1.PNG]] 
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/JABX1.png]] 
 
 Dzięki adnotacjom, JAXB będzie mógł zmapować obiekty typu Product na dokumenty w formacie XML. Warto zauważyć, że adnotacje dodane zostały na poziomie pól klasy, ale można je dodać również na poziomie getterów. Adnotacja @XmlTransient sprawi, że wartość id nie zostanie umieszczone w docelowym XMLu.
 
-[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/JABX2.PNG]]
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/JABX2.png]]
 
 W celu dokonania mapowania, w pierwszym kroku potrzebne jest stworzenie kontekst JAXB, a następnie obiektu typu Marshaller. Można dokonać jego dodatkowej konfiguracji – poprzez ustawienie np. wartości własności Marshaller.JAXB_FORMATTED_OUTPUT na true, dzięki czemu zostanie uzyskany efekt "pretty format", czyli kod będzie czytelniejszy. Marshaller posiada wiele przeciążonych wersji metody marshal więc wynik może zostać zapisać zarówno w pliku jak i konsoli, czy dowolnym innym strumieniu.
 
-[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/JABX2.PNG]]
-
 Po uruchomieniu przedstawionego wyżej fragmentu kodu programu, utworzony zostanie plik product.xml z zawartością:
-[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/struktura.PNG]]
 
-<h2>Skrócony opis systemu: oxm-mapper</h2>
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/JABX3.png]]
+
+<h2>Opis systemu - oxm-mapper</h2>
+
+Działanie aplikacji oparte jest na przetwarzaniu adnotacji i podobnie jak biblioteka JAXB, przypomina w swoim zachowaniu nieco frameworki do mapowania obiektowo relacyjnego, jak np. Hibernate. Przy pomocy zestawu predefiniowanych adnotacji, użytkownik jest w stanie kontrolować proces mapowania obiektów do dokumentów w formacie XML. Zestaw udostępnionych adnotacji, umożliwiają konfiguracje serializowanych klas języka Java oraz ich instancji, zachowując przy tym nieinwazyjność.
 
 Struktura narzędzia oxm-mapper składa się z następujących elementów: <br> 
 
