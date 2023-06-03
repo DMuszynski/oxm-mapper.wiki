@@ -150,13 +150,13 @@ Dla przykładu stworzono hierarchie klas reprezentujących małą firmę kuriers
 
 * Klasa reprezentująca Przesyłkę/Paczkę (Shipping) wykorzystywaną względem dostawy jako lista paczek, które zamówił klient
 
-  * Wykorzystuje ona zarówno adnotacje <b>@Property</b>(typy proste, String), <b>@RootNode</b>(Obsługa dziedziczenia, zagnieżdżeń), <b>@Node</b>.
+  * Wykorzystuje ona zarówno adnotacje <b>@Property</b>(typy proste, String), <b>@RootNode</b>(Obsługa dziedziczenia, zagnieżdżeń).
 
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/Shipping.PNG]]
 
 * Klasa reprezentująca Dostawę (Delivery) wykorzystywaną do opisu dostaw, które realizuje dostawca
 
-  * Wykorzystuje ona zarówno adnotacje <b>@Property</b>(typy proste, String), <b>@RootNode</b>(Obsługa dziedziczenia, zagnieżdżeń), <b>@Node</b> (jako oznaczenie obiektów zagnieżdżonych).
+  * Wykorzystuje ona zarówno adnotacje <b>@Property</b>(typy proste, String), <b>@RootNode</b>(Obsługa dziedziczenia, zagnieżdżeń), <b>@Node</b> (jako oznaczenie obiektów zagnieżdżonych, w tym listy paczek), @NodeAdapter(do konwersji daty na String).
 
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/Delivery.PNG]]
 
