@@ -11,7 +11,7 @@ JAXB definiuje zestaw adnotacji, które pozwalają na konfigurację mapowania ob
 * <b>@XmlRootElement</b> - definiuje, że dana klasa może być mapowana na dokument XML, 
 * <b>@XmlAccessorType</b> - określa, czy dostęp do składowych klasy będzie odbywał się bezpośrednio, czy poprzez metody dostępowe.
 
-Oprócz tego można znaleźć zestaw adnotacji pozwalających określić szczegóły mapowania np. @XmlTransient wyłącza dane pole z mapowania dokumentu (analogicznie jak transient przy serializacji), @XmlAttribute mapuje na atrybut XML.
+Oprócz tego można znaleźć zestaw adnotacji pozwalających określić szczegóły mapowania np. @XmlTransient wyłącza dane pole z mapowania dokumentu (analogicznie jak transient przy serializacji), @XmlProperty mapuje na atrybut XML.
 
 <b>Przykład działania biblioteki JAXB:</b>
 
@@ -110,7 +110,7 @@ Po wykonaniu procesu utworzenia obiektu głównego, w metodzie collectChildrenNo
 
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/converter.png]]
 
-W następnym kroku ponownie na podstawie pobranego obiektu kontekstu, pobierane są elementy typu AttributeNode, na podstawie których utworzone zostaną elementy odpowiadające atrybutom taga dokumentu XML. Atrybuty te reprezentowane są przez obiekty klasy XmlAttribute, które podobnie jak obiekty typu XmlNode, przechowują informacje o wartości pola oraz nazwie elementu. Sam typ XmlAttribute nie zawiera jednak tak wiele informacji jak typ XmlNode, ponieważ nie są one tutaj potrzebne. 
+W następnym kroku ponownie na podstawie pobranego obiektu kontekstu, pobierane są elementy typu AttributeNode, na podstawie których utworzone zostaną elementy odpowiadające atrybutom taga dokumentu XML. Atrybuty te reprezentowane są przez obiekty klasy XmlProperty, które podobnie jak obiekty typu XmlNode, przechowują informacje o wartości pola oraz nazwie elementu. Sam typ XmlProperty nie zawiera jednak tak wiele informacji jak typ XmlNode, ponieważ nie są one tutaj potrzebne. 
 
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/XmlProperty.png]]
 
