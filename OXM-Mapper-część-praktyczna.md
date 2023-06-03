@@ -110,6 +110,9 @@ Po wykonaniu procesu utworzenia obiektu głównego, w metodzie collectChildrenNo
 
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/converter.png]]
 
+W następnym kroku ponownie na podstawie pobranego obiektu kontekstu, pobierane są elementy typu AttributeNode, na podstawie których utworzone zostaną elementy odpowiadające atrybutom taga dokumentu XML. Atrybuty te reprezentowane są przez obiekty klasy XmlAttribute, które podobnie jak obiekty typu XmlNode, przechowują informacje o wartości pola oraz nazwie elementu. Sam typ XmlAttribute nie zawiera jednak tak wiele informacji jak typ XmlNode, ponieważ nie są one tutaj potrzebne. 
+
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/XmlProperty.png]]
 
 <h2>Przykład implementacji hierarchii klas wykorzystujących powyższe adnotacje</h2>
 
