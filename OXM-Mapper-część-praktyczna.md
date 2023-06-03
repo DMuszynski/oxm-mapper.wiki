@@ -74,11 +74,6 @@ Interfejs Context<T> zawiera metody służące do zarządzania obiektem danego k
 
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/Context.png]] 
 
-<h2>Podsumowanie</h2>
-
-Celem projektu było stworzenie biblioteki, która umożliwi użytkownikowi serializację obiektów dowolnej klasy języka Java do dokumentu w formacie XML. Zrealizowany i opisany projekt spełnia wszystkie wyznaczone cele oraz założone wymagania, poprzez dostarczenie oprogramowania, które pozwala użytkownikowi na wykonywanie operacji mapowania instancji dowolnych klas na struktury dokumentów formatu XML. Dzięki zastosowanie predefiniowanych adnotacji na serializowanych klasach oraz ich polach, aplikacja umożliwia szeroko konfigurowalny proces serializacji ich obiektów. Dodatkowo oprogramowanie pozwala na definiowania oraz stosowanie własnych adapterów typów, dzięki którym niekompatybilne typy mogą zostać w prosty i kontrolowany sposób przetworzone podczas procesu serializacji. Problem związany z dziedziczeniem oraz występowaniem zagnieżdżonych referencji obiektów klas, również został rozwiązany przez użycie odpowiednich adnotacji i może zostać wykorzystany przez użytkownika podczas projektowania oraz konfiguracji procesu mapowania klas. 
-
-
 <h2>Przykład implementacji hierarchii klas wykorzystujących powyższe adnotacje</h2>
 
 Dla przykładu stworzono hierarchie klas reprezentujących małą firmę kurierską. <br>
@@ -103,4 +98,7 @@ Dla przykładu stworzono hierarchie klas reprezentujących małą firmę kuriers
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/Delivery.PNG]]
 
 
+<h2>Podsumowanie</h2>
+
+Celem projektu było stworzenie biblioteki, która umożliwi użytkownikowi serializację obiektów dowolnej klasy języka Java do dokumentu w formacie XML. Zrealizowany i opisany projekt spełnia wszystkie wyznaczone cele oraz założone wymagania, poprzez dostarczenie oprogramowania, które pozwala użytkownikowi na wykonywanie operacji mapowania instancji dowolnych klas na struktury dokumentów formatu XML. Dzięki zastosowanie predefiniowanych adnotacji na serializowanych klasach oraz ich polach, aplikacja umożliwia szeroko konfigurowalny proces serializacji ich obiektów. Dodatkowo oprogramowanie pozwala na definiowania oraz stosowanie własnych adapterów typów, dzięki którym niekompatybilne typy mogą zostać w prosty i kontrolowany sposób przetworzone podczas procesu serializacji. Problem związany z dziedziczeniem oraz występowaniem zagnieżdżonych referencji obiektów klas, również został rozwiązany przez użycie odpowiednich adnotacji i może zostać wykorzystany przez użytkownika podczas projektowania oraz konfiguracji procesu mapowania klas. 
 
