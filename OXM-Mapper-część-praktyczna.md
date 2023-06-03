@@ -114,6 +114,19 @@ W następnym kroku ponownie na podstawie pobranego obiektu kontekstu, pobierane 
 
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/XmlProperty.png]]
 
+Zebrane elementy, zostają przypisane następnie do obiektu rodzica (XmlParentNode), który zostaje przekazany jako parametr funkcji generateXmlElement. Na tym etapie sprawdzany jest typ obiektu i w zależności od niego, uruchamiana jest odpowiednia procedura jego dalszego przetwarzania. W pierwszym warunku program sprawdza czy typ przekazanego obiektu jest kolekcją lub tablicą. Jeżeli warunek jest spełniony, obiekty z kolekcji zostają wyekstraktowane i w sposób rekurencyjny dla każdego jej elementu zostaje wywołana procedura generateXmlElement.
+W drugim warunku, program sprawdza czy obiekt jest typu złożonego (jeżeli przekazany element jest typu XmlParentNode). W przypadku spełnionego warunku, zostaje wywołana w sposób rekurencyjny metoda generateXmlElement, do której oprócz samego obiektu przekazywany jest poziomem głębi (większym o wartość 1 od wartości własności elementu rodzica).
+Rekurencja kończy się w momencie, w którym przekazany element jest typu podstawowego. W tym przypadku dla każdego elementu na podstawie informacji zawartych w przekazanym obiekcie (nazwa, wartość) generowany jest tag dokumentu wraz z przypisanymi do niego atrybutami. 
+W przypadku dziedziczenia, kolejność generowanych atrybutów zaczyna się od klasy najwyższego poziomu zstępująco. Zachowanie to jest podobne do procesu tworzenia klas oraz przekazywanie atrybutów do konstruktorów klas bazowych. W przypadku, gdy klasa dziedziczy po danej klasie, jej klasy bazowe nie muszą zawierać adnotacji @RootElement. Wymagane jest natomiast oznaczenie każdego pola, które ma zostać wzięte pod uwagę podczas serializacji poprzez odpowiednią adnotację, np. @Node lub @Property.
+
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/generateXml.png]]
+
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/processGenerating.png]]
+
+[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/generateCollection.png]]
+
+W opisanym podejściu, w naturalnym dla struktury drzewiastej rekurencyjnym podejściu, oznaczone własności biorące udział w procesie serializacji, są kolejno przetwarzane i w resultacie generowana jest cała struktura dokumentu XML, zawierająca wszystkie wymagane tagi oraz atrybuty w poprawnej kolejności oraz poziomach zagnieżdżeń.
+
 <h2>Przykład implementacji hierarchii klas wykorzystujących powyższe adnotacje</h2>
 
 Dla przykładu stworzono hierarchie klas reprezentujących małą firmę kurierską. <br>
