@@ -144,9 +144,13 @@ Dla przykładu stworzono hierarchie klas reprezentujących małą firmę kuriers
 
 * Klasa reprezentująca Pojazd (Vehicle) wykorzystywaną względem kurierów, do których są przypisane pojazdy.
 
-  * Wykorzystuje ona zarówno adnotacje <b>@Property</b>(typy proste, String), <b>@RootNode</b>(Obsługa dziedziczenia, zagnieżdżeń), <b>@Node</b> (jako oznaczenie obiektów zagnieżdżonych).
+  * Wykorzystuje ona zarówno adnotacje <b>@Property</b>(typy proste, String), <b>@RootNode</b>(Obsługa dziedziczenia, zagnieżdżeń)
 
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/Vehicle.PNG]]
+
+* Klasa reprezentująca Przesyłkę/Paczkę (Shipping) wykorzystywaną względem dostawy jako lista paczek, które zamówił klient
+
+  * Wykorzystuje ona zarówno adnotacje <b>@Property</b>(typy proste, String), <b>@RootNode</b>(Obsługa dziedziczenia, zagnieżdżeń), <b>@Node</b> (jako oznaczenie obiektów zagnieżdżonych).
 
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/Shipping.PNG]]
 
