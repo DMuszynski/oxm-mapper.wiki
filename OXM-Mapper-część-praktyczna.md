@@ -74,6 +74,15 @@ Interfejs Context<T> zawiera metody służące do zarządzania obiektem danego k
 
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/Context.png]] 
 
+W chwili przekazania typu mapowanej klasy do konstruktora klasy ElementContex, zostaje rozpoczęta procedura wczytywania wszelkich danych związanych z serializowanym typem. Aplikacja w pierwszym kroku inicjalizuje pola typu tworzonego kontekstu, typu nadrzędnego oraz poziomowi głębi kontekstu. Następnie poprzez mechanizm refleksji, odczytuje on własności wszystkich oznaczonych pól, które mają zostać zmapowane na odpowiadające im tagi oraz atrybuty dokumentu XML. Pobierane są również zadeklarowane klasy oraz pola adapterów, które będą później wykorzystane w procesie konwersji nieserializowalnych typów oraz pola zagnieżdżonych referencji klas, które zostaną w odpowiedni sposób przetworzone. W kolejnym etapie tworzone są konteksty zagnieżdżonych klas występujących w klasie głównego kontekstu, które zostały w odpowiedni sposób przygotowane do procesu serializacji (oznaczone zestawem adnotacjami).
+
+W ostatnim kroku, dzięki wykorzystaniu zebranych wcześniej danych, tworzony jest zbiór obiektów wspomnianej klasy ElementData, który będzie przechowywać kombinacje wszystkich informacji o polach, używanych w procesie serializacji. Wykorzystywane są tutaj dane o oznaczonych polach, zdefiniowanych adapterów typów czy zagnieżdżonych referencji. Dzięki takiemu podejściu, w procesie serializacji instancji klas kontekstu, dostęp do tych informacji będzie możliwy z jednego miejsca. Jest to więc kluczowy zbiór, który umożliwia późniejsze poprawne mapowanie wartości pól serializowanych obiektów.
+
+Sam typ ElementData jest abstrakcyjną klasą, która wyodrębnia oraz przechowuje wspólne własności oraz metody, używane w dwóch jego podtypach. Wspomnianymi typami są NodeData oraz AttributeData.
+ 
+Typ AttributeData jest odpowiedzialny za przechowywanie danych związanych z polami, które odpowiadają atrybutom dokumentu XML, natomiast typ NodeData, odpowiedzialny jest za przechowywanie danych pól, które zostaną zmapowane na tagi.
+
+
 <h2>Przykład implementacji hierarchii klas wykorzystujących powyższe adnotacje</h2>
 
 Dla przykładu stworzono hierarchie klas reprezentujących małą firmę kurierską. <br>
