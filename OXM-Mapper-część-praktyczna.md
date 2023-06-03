@@ -142,7 +142,9 @@ Dla przykładu stworzono hierarchie klas reprezentujących małą firmę kuriers
 
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/person.PNG]]
 
-[[https://github.com/DMuszynski/oxm-mapper/blob/main/img/DateAdapter.PNG]]
+* Klasa reprezentująca Pojazd (Vehicle) wykorzystywaną względem kurierów, do których są przypisane pojazdy.
+
+  * Wykorzystuje ona zarówno adnotacje <b>@Property</b>(typy proste, String), <b>@RootNode</b>(Obsługa dziedziczenia, zagnieżdżeń), <b>@Node</b> (jako oznaczenie obiektów zagnieżdżonych).
 
 [[https://github.com/DMuszynski/oxm-mapper/blob/main/img/Vehicle.PNG]]
 
